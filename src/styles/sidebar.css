@@ -1,0 +1,240 @@
+/* Two-column sidebar: a permanent icon rail and collapsible menu labels. */
+.sidebar.rail-sidebar {
+  @apply sticky top-0 flex shrink-0 flex-col self-start overflow-hidden text-on-brand;
+  height: 100vh;
+  height: 100dvh;
+  width: 244px;
+  padding: 12px 0 0;
+  background: var(--color-sidebar);
+  border-radius: 28px;
+  isolation: isolate;
+  transition: width 0.2s ease;
+}
+.rail-sidebar::before {
+  content: '';
+  position: absolute;
+  inset: 12px auto 12px 12px;
+  width: 52px;
+  background: var(--color-sidebar-active);
+  border-radius: 26px;
+  z-index: -1;
+}
+.sidebar-heading {
+  display: flex;
+  align-items: center;
+  min-height: 90px;
+  flex-shrink: 0;
+  padding-left: 12px;
+}
+.sidebar-toggle {
+  width: 52px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: none;
+  color: var(--color-text-inverse);
+  border-radius: 20px;
+}
+.sidebar-toggle:hover {
+  background: var(--color-inverse-soft);
+}
+.sidebar-wordmark {
+  @apply flex min-w-0 flex-1 items-center justify-center gap-2 px-3;
+  color: var(--color-text-inverse);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+.sidebar.rail-sidebar nav {
+  @apply flex min-h-0 flex-1 flex-col overflow-y-auto;
+  gap: 5px;
+  padding: 24px 0;
+  scrollbar-width: thin;
+}
+.sidebar.rail-sidebar nav button {
+  @apply shrink-0 text-left text-on-brand;
+  height: 50px;
+  min-height: 50px;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  padding: 0;
+  margin-left: 12px;
+  gap: 0;
+  border-radius: 24px;
+  position: relative;
+  background: none;
+  box-shadow: none;
+}
+.sidebar-menu-icon {
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-inverse);
+}
+.sidebar-menu-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 12px 0 14px;
+  margin-left: 10px;
+  margin-right: 10px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.rail-sidebar nav button:hover .sidebar-menu-label {
+  background: var(--color-inverse-soft);
+}
+.sidebar.rail-sidebar nav button.active .sidebar-menu-label {
+  position: relative;
+  margin-right: 0;
+  border-radius: 24px 0 0 24px;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-weight: 600;
+}
+.sidebar.rail-sidebar nav button.active .sidebar-menu-label::before,
+.sidebar.rail-sidebar nav button.active .sidebar-menu-label::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+.sidebar.rail-sidebar nav button.active .sidebar-menu-label::before {
+  top: -24px;
+  background: radial-gradient(circle at top left, transparent 23.5px, var(--color-background) 24px);
+}
+.sidebar.rail-sidebar nav button.active .sidebar-menu-label::after {
+  bottom: -24px;
+  background: radial-gradient(
+    circle at bottom left,
+    transparent 23.5px,
+    var(--color-background) 24px
+  );
+}
+.rail-sidebar nav button.active::before {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 30px;
+  background: var(--color-text-inverse);
+  left: 0;
+  top: 10px;
+  border-radius: 2px;
+}
+.rail-sidebar .nav-count {
+  background: var(--color-inverse-soft);
+  font-size: 10px;
+  padding: 2px 5px;
+}
+.rail-sidebar nav button.active .nav-count {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+.sidebar.rail-sidebar .sidebar-bottom {
+  margin-top: auto;
+  padding: 12px 0 22px 12px;
+  border: 0;
+}
+.sidebar.rail-sidebar .profile {
+  padding: 0;
+  gap: 0;
+  min-height: 44px;
+}
+.sidebar.rail-sidebar .avatar {
+  width: 34px;
+  height: 34px;
+  margin: 0 9px;
+  flex-shrink: 0;
+}
+.sidebar-profile-details {
+  padding-left: 18px;
+  white-space: nowrap;
+}
+.sidebar-profile-details strong {
+  font-size: 12px;
+}
+.sidebar.rail-sidebar .profile select {
+  max-width: 110px;
+}
+.sidebar.rail-sidebar.is-collapsed {
+  width: 76px;
+}
+.rail-sidebar.is-collapsed .sidebar-wordmark,
+.rail-sidebar.is-collapsed .sidebar-menu-label,
+.rail-sidebar.is-collapsed .sidebar-profile-details {
+  display: none;
+}
+.sidebar.rail-sidebar.is-collapsed nav button {
+  grid-template-columns: 52px;
+  margin-right: 12px;
+  border-radius: 22px;
+}
+.sidebar.rail-sidebar.is-collapsed nav button.active {
+  background: var(--color-inverse-soft);
+}
+@media (max-width: 640px) {
+  .sidebar.rail-sidebar {
+    display: flex;
+    position: sticky;
+    inset: auto;
+    top: 0;
+    width: 76px;
+    z-index: 50;
+    box-shadow: none;
+  }
+  .sidebar.rail-sidebar.open {
+    width: min(244px, calc(100vw - 32px));
+    position: fixed;
+    inset: 0 auto 0 0;
+    box-shadow: var(--shadow-sidebar);
+  }
+  .app-shell:has(.rail-sidebar.open) main {
+    margin-left: 76px;
+  }
+  .sidebar-heading {
+    min-height: 74px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar.rail-sidebar {
+    transition: none;
+  }
+}
+
+.sidebar.rail-sidebar .sidebar-bottom {
+  @apply shrink-0;
+}
+.sidebar.rail-sidebar .profile {
+  @apply flex items-center;
+}
+.sidebar.rail-sidebar .avatar {
+  @apply grid place-items-center rounded-full border-0 bg-card text-[11px] font-semibold text-brand shadow-none;
+}
+.sidebar-profile-details strong {
+  @apply block font-semibold;
+}
+.sidebar-profile-details select {
+  @apply rounded-none border-0 bg-transparent py-[3px] px-0 text-[11px] text-on-brand;
+  appearance: none;
+  min-height: 20px;
+}
+.sidebar-profile-details select option {
+  @apply bg-card text-ink;
+}
+
+.sidebar-signout {
+  min-height: 44px;
+  margin-top: 12px;
+  border-radius: 16px;
+}
+.sidebar-signout:hover {
+  background: var(--color-inverse-soft);
+}

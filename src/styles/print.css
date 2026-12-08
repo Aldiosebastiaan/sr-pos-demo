@@ -1,0 +1,32 @@
+@page {
+  /* Select 80 mm roll media in the printer driver; height follows its paper settings. */
+  size: auto;
+  margin: 0;
+}
+@media print {
+  body {
+    background: white;
+  }
+  #app > .app-shell,
+  #app > .toast,
+  #app > .modal-backdrop {
+    display: none !important;
+  }
+  .print-only {
+    display: block;
+    width: 80mm;
+    max-width: 100%;
+    margin: 0;
+    padding: 4mm;
+  }
+  .invoice-paper .invoice-meta {
+    flex-direction: column;
+    gap: 1mm;
+  }
+  .invoice-paper th {
+    background: #fff;
+  }
+  .invoice-paper thead {
+    display: table-header-group;
+  }
+}

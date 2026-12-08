@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import './tokens.css';
+@import './tailwind-theme.css';
+@import './app.css' layer(components);
+@import './responsive.css' layer(components);
+@import './dashboard-theme.css' layer(components);
+@import './sidebar.css' layer(components);
+@import './motion.css' layer(components);
+@import './receipt.css' layer(components);
+@import './print.css';

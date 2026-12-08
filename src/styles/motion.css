@@ -1,0 +1,100 @@
+:root {
+  --motion-enter: 360ms;
+  --motion-fast: 180ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes content-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes content-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes dialog-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* The keyed page container restarts the entrance when switching menus. */
+.page-content {
+  animation: content-fade var(--motion-fast) ease-out both;
+}
+.page-content .page-heading,
+.page-content .panel,
+.page-content .stat-card,
+.page-content .dashboard-hero,
+.page-content .invoice-preview {
+  animation: content-reveal var(--motion-enter) var(--motion-ease) both;
+}
+.page-content .panel,
+.page-content .dashboard-hero {
+  animation-delay: 40ms;
+}
+.page-content .stats > .stat-card:nth-child(2) {
+  animation-delay: 50ms;
+}
+.page-content .stats > .stat-card:nth-child(3) {
+  animation-delay: 90ms;
+}
+.page-content .stats > .stat-card:nth-child(4) {
+  animation-delay: 130ms;
+}
+.page-content tbody tr:nth-child(-n + 6) {
+  animation: content-fade var(--motion-fast) ease-out both;
+}
+.page-content tbody tr:nth-child(2) {
+  animation-delay: 25ms;
+}
+.page-content tbody tr:nth-child(3) {
+  animation-delay: 50ms;
+}
+.page-content tbody tr:nth-child(n + 4):nth-child(-n + 6) {
+  animation-delay: 75ms;
+}
+
+.login-layout {
+  animation: content-reveal var(--motion-enter) var(--motion-ease) both;
+}
+.login-form {
+  animation: content-fade var(--motion-fast) ease-out both;
+}
+.app-shell > .sidebar,
+.app-shell .topbar {
+  animation: content-fade var(--motion-enter) ease-out both;
+}
+.modal-backdrop,
+.toast {
+  animation: content-fade var(--motion-fast) ease-out both;
+}
+.dialog-surface {
+  animation: dialog-reveal 240ms var(--motion-ease) both;
+}
+
+/* Print content and reduced-motion preferences always show immediately. */
+@media (prefers-reduced-motion: reduce), print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,49 @@
+:root {
+  /* Seven sky-blue shades from the supplied palette. */
+  --blue-950: #04202e;
+  --blue-900: #0a3c55;
+  --blue-800: #0f5e83;
+  --blue-600: #1786b4;
+  --blue-400: #4fb3da;
+  --blue-200: #98d5ee;
+  --blue-50: #e1f2fa;
+
+  --font-family-sans: 'Poppins', system-ui, sans-serif;
+  --font-size-body: 14px;
+  --font-size-label: 13px;
+  --font-size-caption: 12px;
+  --font-size-micro: 11px;
+  --font-size-section: 18px;
+
+  --color-background: #fcfcfc;
+  --color-surface: #ffffff;
+  --color-surface-subtle: color-mix(in srgb, var(--blue-50) 45%, white);
+  --color-surface-soft: var(--blue-50);
+  --color-primary: var(--blue-800);
+  --color-primary-hover: var(--blue-900);
+  --color-primary-soft: var(--blue-50);
+  --color-accent: var(--blue-600);
+  --color-text: var(--blue-950);
+  --color-text-secondary: var(--blue-900);
+  --color-text-muted: var(--blue-800);
+  --color-text-inverse: #ffffff;
+  --color-border: var(--blue-200);
+  --color-border-soft: color-mix(in srgb, var(--blue-200) 40%, white);
+  --color-focus: var(--blue-600);
+  --color-success: #246b4a;
+  --color-success-soft: #e9f4ed;
+  --color-warning: #875b16;
+  --color-warning-soft: #faf3e3;
+  --color-danger: #b13737;
+  --color-overlay: color-mix(in srgb, var(--blue-950) 45%, transparent);
+  --color-sidebar: var(--blue-800);
+  --color-sidebar-active: var(--blue-600);
+  --color-sidebar-text: #e1f2fa;
+  --color-hero: linear-gradient(120deg, var(--blue-600), var(--blue-800));
+  --color-topbar: color-mix(in srgb, white 75%, transparent);
+  --color-inverse-soft: color-mix(in srgb, white 20%, transparent);
+  --shadow-active: 0 4px 10px color-mix(in srgb, var(--blue-800) 15%, transparent);
+  --shadow-panel: 0 3px 8px color-mix(in srgb, var(--blue-950) 3%, transparent);
+  --shadow-floating: 0 8px 30px color-mix(in srgb, var(--blue-950) 15%, transparent);
+  --shadow-sidebar: 20px 0 100px color-mix(in srgb, var(--blue-950) 20%, transparent);
+}

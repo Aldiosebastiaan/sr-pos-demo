@@ -1,0 +1,412 @@
+:root {
+  font-family: var(--font-family-sans);
+  color: var(--color-text);
+  background: var(--color-background);
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+  font-synthesis: none;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--color-background);
+  min-height: 100vh;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button {
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+button svg {
+  flex-shrink: 0;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 29px;
+  letter-spacing: -1px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+h2 {
+  font-size: var(--font-size-section);
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+p {
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+button {
+  border: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.app-shell {
+  display: flex;
+  margin: 0;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--color-background);
+  border: 0;
+  border-radius: 0;
+  overflow: clip;
+  box-shadow: none;
+}
+main {
+  flex: 1;
+  min-width: 0;
+}
+.topbar {
+  height: 77px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 34px;
+  border-bottom: 1px solid var(--color-border-soft);
+  background: var(--color-topbar);
+}
+.date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
+}
+.page-heading p {
+  font-size: var(--font-size-body);
+  margin-top: 5px;
+}
+.period select {
+  border: 0;
+  background: none;
+  font-size: var(--font-size-label);
+  color: var(--color-text-secondary);
+  min-height: 36px;
+  max-width: 150px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: white;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 12px;
+  padding: 18px 19px;
+}
+.stat-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+.stat-icon svg {
+  width: 17px;
+}
+.teal {
+  color: var(--color-primary);
+  background: none;
+}
+.peach {
+  color: var(--color-primary);
+  background: none;
+}
+.lavender {
+  color: var(--color-primary);
+  background: none;
+}
+.yellow {
+  color: var(--color-primary);
+  background: none;
+}
+.stat-card > strong {
+  font-size: 25px;
+  letter-spacing: -0.9px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.stat-card strong small {
+  font-size: var(--font-size-section);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.panel {
+  @apply overflow-hidden rounded-[13px] border border-solid border-line-soft bg-card shadow-card;
+}
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 23px;
+}
+.panel-heading p {
+  font-size: var(--font-size-caption);
+  margin-top: 6px;
+}
+.panel-heading > span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-label);
+}
+.chart-empty > svg {
+  color: var(--color-primary);
+  margin-bottom: 3px;
+}
+.chart-empty strong {
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+.chart-empty p {
+  font-size: var(--font-size-caption);
+}
+.empty-chart-lines span {
+  height: 1px;
+  border-top: 1px dashed var(--color-border-soft);
+}
+.bars > div {
+  background: var(--color-primary);
+  min-width: 6px;
+  max-width: 50px;
+  flex: 1;
+  border-radius: 4px 4px 0 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+th {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+  font-weight: 500;
+  background: var(--color-surface-subtle);
+  padding: 13px 22px;
+  border-top: 1px solid var(--color-border-soft);
+  border-bottom: 1px solid var(--color-border-soft);
+}
+td {
+  padding: 15px 22px;
+  border-bottom: 1px solid var(--color-border-soft);
+  font-size: var(--font-size-label);
+  color: var(--color-text-secondary);
+}
+td strong {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+td small {
+  display: block;
+  font-size: var(--font-size-micro);
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+.product-cell {
+  @apply flex items-center gap-[11px];
+}
+.badge {
+  font-size: var(--font-size-micro);
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+}
+.warning {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+.success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+.activity-empty strong {
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+.activity-empty p {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+}
+.activity-row .activity-circle {
+  width: 30px;
+  height: 30px;
+}
+.activity-row strong {
+  font-size: var(--font-size-label);
+}
+.activity-row small {
+  display: block;
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+  margin-top: 5px;
+}
+.activity-row > span:last-child {
+  margin-left: auto;
+  font-size: var(--font-size-micro);
+  color: var(--color-text-muted);
+}
+.primary,
+.secondary {
+  @apply inline-flex min-h-[42px] items-center justify-center gap-[9px] rounded-lg px-4 py-2.5 text-label font-medium;
+}
+.primary {
+  @apply bg-brand text-on-brand;
+}
+.primary:hover {
+  @apply bg-brand-hover;
+}
+.secondary {
+  @apply border border-solid border-line bg-card text-brand;
+}
+.search {
+  @apply flex w-[281px] min-w-0 max-w-full items-center rounded-lg border border-solid border-line bg-card pl-3 text-muted;
+}
+.search input {
+  @apply w-0 min-w-0 flex-1 rounded-none;
+  border: 0;
+  background: none;
+  min-height: 40px;
+  padding: 10px;
+  font-size: var(--font-size-label);
+}
+:is(.search, .header-search):focus-within {
+  border-color: var(--color-focus);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+:is(.search, .header-search) :is(input, button):focus-visible {
+  outline: none;
+}
+.search input::placeholder {
+  color: var(--color-text-muted);
+}
+.icon-button {
+  @apply inline-flex h-[38px] w-[34px] items-center justify-center rounded-md bg-transparent text-muted align-middle;
+}
+.icon-button:hover {
+  @apply bg-brand-soft;
+}
+.danger {
+  @apply text-critical;
+}
+.form {
+  padding: 0 23px 23px;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+.form label,
+.range label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--font-size-label);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+input,
+select {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: 7px;
+  color: var(--color-text-secondary);
+  min-height: 42px;
+  padding: 10px 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+.form .search-label {
+  flex-direction: row;
+}
+.form .primary {
+  @apply self-start;
+}
+.form-row > label {
+  @apply min-w-0 flex-1;
+}
+.inline-form {
+  @apply flex flex-row flex-wrap items-end gap-4;
+}
+.inline-form > label {
+  flex: 1;
+  min-width: 125px;
+}
+.inline-form .primary {
+  align-self: flex-end;
+}
+.selected-product > strong {
+  margin-left: auto;
+}
+.toast .icon-button {
+  color: var(--color-text-inverse);
+}
+.invoice-paper {
+  color: #111;
+  background: var(--color-surface);
+  padding: 25px;
+  max-width: 700px;
+  margin: auto;
+}
+.invoice-brand strong,
+.invoice-brand p {
+  font-size: 11px;
+  color: #111;
+}
+.invoice-paper th,
+.invoice-paper td {
+  border: 1px solid #111;
+  color: #111;
+  padding: 10px;
+  font-size: 11px;
+  white-space: normal;
+}
+.invoice-paper tr {
+  break-inside: avoid;
+}
+.print-only {
+  display: none;
+}

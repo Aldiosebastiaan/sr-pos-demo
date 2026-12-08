@@ -1,0 +1,33 @@
+/* Bridge the existing design tokens to Tailwind utilities. */
+@theme {
+  --spacing: 4px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+}
+
+@theme inline {
+  --text-body: var(--font-size-body);
+  --text-label: var(--font-size-label);
+  --text-caption: var(--font-size-caption);
+  --text-micro: var(--font-size-micro);
+  --text-section: var(--font-size-section);
+  --color-brand: var(--color-primary);
+  --color-brand-hover: var(--color-primary-hover);
+  --color-brand-soft: var(--color-primary-soft);
+  --color-page: var(--color-background);
+  --color-card: var(--color-surface);
+  --color-ink: var(--color-text);
+  --color-muted: var(--color-text-muted);
+  --color-line: var(--color-border);
+  --color-line-soft: var(--color-border-soft);
+  --color-critical: var(--color-danger);
+  --color-on-brand: var(--color-text-inverse);
+  --shadow-card: var(--shadow-panel);
+  --font-sans: var(--font-family-sans);
+  --font-poppins: var(--font-family-sans);
+}
