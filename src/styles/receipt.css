@@ -7,7 +7,7 @@
   margin: 0 auto;
   font-size: 8pt;
   line-height: 1.45;
-  color: #111;
+  color: #000;
   background: white;
   overflow-wrap: anywhere;
 }
@@ -39,40 +39,41 @@
 .invoice-paper .invoice-payment {
   margin: 0 0 2mm;
   font-size: 7pt;
+  color: #000;
 }
 .invoice-paper .invoice-items {
   width: 100%;
   table-layout: fixed;
   border-collapse: collapse;
+  border: 1px solid #000;
 }
-.receipt-price {
-  width: 28%;
+.receipt-product {
+  width: 37%;
 }
 .receipt-sheets {
-  width: 15%;
+  width: 8%;
 }
 .receipt-qty {
-  width: 17%;
+  width: 20%;
 }
 .receipt-amount {
-  width: 40%;
+  width: 35%;
 }
 .invoice-paper .invoice-items th,
 .invoice-paper .invoice-items td {
-  border: 0;
+  border: 1px solid #000;
   padding: 1mm 0.4mm;
   font-size: 7pt;
   font-weight: 400;
   line-height: 1.4;
-  color: #111;
+  color: #000;
   background: white;
   vertical-align: top;
   white-space: normal;
   overflow-wrap: anywhere;
 }
 .invoice-paper .invoice-items th {
-  border-top: 1px dashed #111;
-  border-bottom: 1px dashed #111;
+  border: 1px solid #000;
   font-size: 6.5pt;
   font-weight: 600;
 }
@@ -86,14 +87,24 @@
 .invoice-paper .invoice-item-values td:last-child {
   text-align: right;
 }
-.invoice-paper .invoice-item-name td {
-  padding-top: 2mm;
-  padding-bottom: 0;
+.invoice-paper .invoice-items th:nth-child(2),
+.invoice-paper .invoice-items th:nth-child(3),
+.invoice-paper .invoice-item-values td:nth-child(2),
+.invoice-paper .invoice-item-values td:nth-child(3) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.invoice-paper .invoice-item-title {
+  display: block;
   font-weight: 600;
 }
-.invoice-paper .invoice-item-name small {
+.invoice-paper .invoice-price-label,
+.invoice-paper .invoice-item-price {
+  display: block;
+  margin-top: 0.5mm;
   font-size: 6.5pt;
-  color: #111;
+  font-weight: 400;
+  color: #000;
 }
 .invoice-paper .invoice-items tbody {
   break-inside: avoid;
@@ -107,6 +118,7 @@
   text-align: right;
 }
 .invoice-paper .invoice-footer {
+  color: #000;
   margin: 3mm 0 0;
   font-size: 7pt;
   text-align: center;

@@ -5,27 +5,26 @@ defineProps({ items: { type: Array, required: true } })
 <template>
   <table class="invoice-items">
     <colgroup>
-      <col class="receipt-price" />
+      <col class="receipt-product" />
       <col class="receipt-sheets" />
       <col class="receipt-qty" />
       <col class="receipt-amount" />
     </colgroup>
     <thead>
       <tr>
-        <th>Harga</th>
-        <th>Lembar</th>
+        <th>Nama Barang<span class="invoice-price-label">Harga</span></th>
+        <th>Lbr</th>
         <th>Qty</th>
         <th>Jumlah</th>
       </tr>
     </thead>
-    <tbody v-for="x in items" :key="x.id">
-      <tr class="invoice-item-name">
-        <td colspan="4">
-          {{ x.invoiceName || x.name }}<small v-if="x.priceType === 'wholesale'">Grosir</small>
+    <tbody>
+      <tr v-for="x in items" :key="x.id" class="invoice-item-values">
+        <td>
+          <span class="invoice-item-title">{{ x.invoiceName || x.name }}</span>
+          <small v-if="x.priceType === 'wholesale'" class="invoice-item-price">Grosir</small>
+          <small class="invoice-item-price">{{ money(x.price) }}</small>
         </td>
-      </tr>
-      <tr class="invoice-item-values">
-        <td>{{ money(x.price) }}</td>
         <td>
           {{
             (x.sheetQty ?? (x.stockUnit === 'lembar' ? x.stockQty : null)) > 0
@@ -33,7 +32,12 @@ defineProps({ items: { type: Array, required: true } })
               : '—'
           }}
         </td>
-        <td>{{ num(x.qty) }}</td>
+        <td>
+          {{ num(x.qty)
+          }}<template v-if="x.priceBasis || x.stockUnit"
+            >&nbsp;{{ x.priceBasis || x.stockUnit }}</template
+          >
+        </td>
         <td>{{ money(x.total) }}</td>
       </tr>
     </tbody>

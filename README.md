@@ -184,6 +184,6 @@ Keranjang dan pratinjau nota menampilkan seluruh barang tanpa pagination. Pratin
 
 ## Nota kertas gulung
 
-Nota menggunakan lebar nominal 80 mm dengan area isi 72 mm dan margin dalam 4 mm di setiap sisi. Pratinjau dan cetak memakai layout yang sama: nama barang pada satu baris penuh, kemudian Harga, Lembar, Qty, dan Jumlah. Tinggi konten mengikuti banyaknya barang.
+Nota menggunakan lebar nominal 80 mm dengan area isi 72 mm dan margin dalam 4 mm di setiap sisi. Pratinjau dan cetak memakai layout yang sama: tabel bergaris dengan kolom Nama Barang/Harga, Lbr, Qty beserta satuan harga, dan Jumlah. Harga satuan berada di bawah nama barang. Tinggi konten mengikuti banyaknya barang.
 
 Pilih media roll 80 mm yang sesuai pada driver printer dan cetak pada skala 100%, tanpa header/footer browser. CSS tidak memaksa tinggi halaman tertentu atau ukuran A5; panjang halaman dan pemotongan tetap mengikuti kemampuan driver printer. Lebar area cetak perlu dikonfirmasi melalui model printer dan uji cetak fisik.

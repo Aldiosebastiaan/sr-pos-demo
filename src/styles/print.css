@@ -26,6 +26,11 @@
   .invoice-paper th {
     background: #fff;
   }
+  .invoice-paper .invoice-payment,
+  .invoice-paper .invoice-footer {
+    color: #000 !important;
+    opacity: 1;
+  }
   .invoice-paper thead {
     display: table-header-group;
   }
